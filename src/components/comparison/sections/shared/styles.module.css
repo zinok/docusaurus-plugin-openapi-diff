@@ -1,0 +1,53 @@
+.sectionAdded {
+  --section-color: var(--api-comparison-success, var(--ifm-color-success));
+}
+
+.sectionModified {
+  --section-color: var(--api-comparison-warning, var(--ifm-color-warning));
+}
+
+.sectionRemoved {
+  --section-color: var(--api-comparison-danger, var(--ifm-color-danger));
+}
+
+.section {
+  &:not(:last-child) {
+    margin-bottom: 3rem;
+  }
+
+  /* As the section in the sidebar: a colored bar, the title and a count. The
+     title is sized as the section headings of the docs pages. */
+  & > header {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 1.25rem;
+    padding: 0.125rem 0 0.125rem 0.75rem;
+    border-left: 3px solid var(--section-color);
+
+    h2 {
+      margin: 0;
+      font-size: 1.375rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+  }
+
+  & > main {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+}
+
+/* Number of endpoints, as in the sidebar */
+.count {
+  min-width: 1.5rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.75rem;
+  background-color: var(--api-comparison-accent, var(--ifm-hover-overlay));
+  color: var(--api-comparison-foreground, var(--ifm-color-content));
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+}

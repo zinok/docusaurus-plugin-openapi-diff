@@ -1,0 +1,12 @@
+.wrapper {
+  scroll-margin-top: 4.5rem;
+}
+
+.content {
+  padding-left: 0.5rem;
+
+  /* Flex layout for change blocks */
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}

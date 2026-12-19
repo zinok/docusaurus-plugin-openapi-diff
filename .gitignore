@@ -1,0 +1,7 @@
+node_modules/
+/dist/
+/*.tgz
+/coverage/
+.docusaurus/
+/build/
+.DS_Store

@@ -1,0 +1,29 @@
+openapi: 3.0.3
+info:
+  title: Widget API
+  version: '1'
+paths:
+  /widgets/{id}:
+    get:
+      operationId: getWidget
+      tags: [Widgets]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The requested widget
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Widget'
+components:
+  schemas:
+    Widget:
+      type: object
+      properties:
+        id:
+          type: string

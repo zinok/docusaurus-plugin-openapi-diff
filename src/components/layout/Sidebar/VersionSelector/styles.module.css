@@ -1,0 +1,49 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--ifm-spacing-vertical) / 4);
+
+  /* Align with sidebar */
+  margin-right: 1px;
+
+  & > h3 {
+    font-size: 0.75rem;
+    margin-bottom: 0;
+    text-transform: uppercase;
+  }
+
+  & > div {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+
+    padding: calc(var(--ifm-spacing-vertical) / 2)
+      calc(var(--ifm-spacing-horizontal) / 2);
+    /* Square: it runs to both edges of the sidebar */
+    background: var(--ifm-pre-background);
+
+    /* Compensate for sidebar padding */
+    margin-left: -0.5rem;
+
+    .arrow {
+      flex: none;
+      width: 1.125rem;
+      height: 1.125rem;
+      opacity: 0.75;
+    }
+  }
+}
+
+.caret {
+  &::after {
+    content: '';
+    display: block;
+    height: 1.25rem;
+    width: 1.25rem;
+
+    background: var(--ifm-menu-link-sublist-icon) 50% / 2rem 2rem;
+    transform: rotate(90deg);
+  }
+}

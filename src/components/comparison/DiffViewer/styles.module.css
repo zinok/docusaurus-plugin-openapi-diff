@@ -1,0 +1,14 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The title's gap: Infima drops the bottom margin of the last element in
+   `.markdown`, and the title is the only one */
+.header {
+  margin-bottom: 1.25rem;
+}
+
+.titleVersions {
+  font-weight: 300;
+}

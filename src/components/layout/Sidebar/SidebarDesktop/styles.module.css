@@ -1,0 +1,68 @@
+:root {
+  --sidebar-width: 264px;
+  --sidebar-hidden-width: 30px;
+}
+
+.container {
+  display: none;
+}
+
+@media (min-width: 997px) {
+  .container {
+    display: block;
+    width: var(--sidebar-width);
+    margin-top: calc(-1 * var(--ifm-navbar-height));
+    will-change: width;
+    transition: width var(--ifm-transition-fast) ease;
+    clip-path: inset(0);
+  }
+
+  .viewport {
+    top: 0;
+    position: fixed;
+    height: calc(100vh - var(--footer-overlap, 0px));
+  }
+
+  .loadingOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: color-mix(
+      in srgb,
+      var(--api-comparison-card, var(--ifm-background-surface-color)) 70%,
+      transparent
+    );
+    backdrop-filter: blur(2px);
+  }
+
+  .loadingText {
+    font-size: 1.5rem;
+    font-weight: 200;
+    animation: fade-in-out 2s ease-in-out infinite;
+  }
+
+  @keyframes fade-in-out {
+    0% {
+      opacity: 0.3;
+    }
+
+    50% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0.3;
+    }
+  }
+
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: var(--sidebar-width);
+    padding-top: var(--ifm-navbar-height);
+  }
+}

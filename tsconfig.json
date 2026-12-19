@@ -1,0 +1,7 @@
+{
+  "extends": "@docusaurus/tsconfig",
+  "compilerOptions": {
+    "types": ["node", "@docusaurus/theme-classic"]
+  },
+  "include": ["src"]
+}

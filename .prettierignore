@@ -1,0 +1,5 @@
+dist/
+coverage/
+.docusaurus/
+build/
+package-lock.json

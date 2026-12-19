@@ -1,0 +1,25 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+
+  padding: 0.0625rem;
+
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(
+    --api-comparison-muted-foreground,
+    var(--ifm-color-content-secondary)
+  );
+  text-decoration: none;
+
+  .icon {
+    flex: none;
+    width: 0.8125rem;
+    height: 0.8125rem;
+  }
+
+  &:hover {
+    text-decoration: none;
+  }
+}

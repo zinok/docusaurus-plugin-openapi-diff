@@ -1,0 +1,35 @@
+.layoutRoot {
+  display: flex;
+  width: 100%;
+}
+
+.layoutWrapper {
+  display: flex;
+  flex: 1 0 auto;
+}
+
+.mainContent {
+  display: flex;
+  width: 100%;
+}
+
+@media (min-width: 997px) {
+  .mainContent {
+    flex-grow: 1;
+    max-width: calc(100% - var(--sidebar-width) - 0.5rem);
+    /* Align the content panel with the sidebar. */
+    margin: 0 0.5rem 0.5rem 0;
+    border: 1px solid
+      var(--api-comparison-border, var(--ifm-color-emphasis-300));
+    border-radius: var(
+      --api-comparison-radius-lg,
+      var(--ifm-card-border-radius)
+    );
+    background: var(--api-comparison-background, var(--ifm-background-color));
+  }
+
+  .docItemWrapper {
+    max-width: 75%;
+    margin-left: 0;
+  }
+}

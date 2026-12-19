@@ -1,0 +1,36 @@
+.button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+
+  width: 6.25rem;
+
+  padding: calc(
+    var(--ifm-button-padding-vertical) * var(--ifm-button-size-multiplier)
+  );
+
+  & > span:first-child {
+    width: 100%;
+    padding-left: 0.5rem;
+  }
+}
+
+.caret {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-left: 0.25rem;
+}
+
+.buttonOpen .caret {
+  transform: rotate(180deg);
+}
+
+.menu {
+  min-width: 6.25rem;
+
+  a {
+    cursor: pointer;
+  }
+}

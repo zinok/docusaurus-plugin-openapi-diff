@@ -1,0 +1,67 @@
+.menu {
+  flex-grow: 1;
+}
+
+@media (min-width: 997px) {
+  .menu {
+    /* Top: clear of the navbar logo, as on the docs pages */
+    padding: 0.75rem 0.5rem 0.5rem;
+  }
+}
+
+@supports (scrollbar-gutter: stable) {
+  .menu {
+    scrollbar-gutter: stable;
+    padding-right: 0;
+  }
+}
+
+.inviteButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  opacity: 0.05;
+  overflow: hidden;
+
+  svg {
+    flex: none;
+    width: 10rem;
+    height: 10rem;
+  }
+}
+
+.loadingOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+
+  background-color: color-mix(
+    in srgb,
+    var(--api-comparison-background, var(--ifm-background-color)) 75%,
+    transparent
+  );
+}
+
+.loadingText {
+  margin-top: 5rem;
+
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: var(--api-comparison-foreground, var(--ifm-color-content));
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}

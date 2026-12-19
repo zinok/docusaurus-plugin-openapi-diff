@@ -1,0 +1,26 @@
+.panel {
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0 0.25rem;
+
+  &.status-deprecated {
+    color: var(--ifm-color-danger-darkest);
+    border-bottom: 2px solid
+      var(--api-comparison-danger, var(--ifm-color-danger));
+  }
+
+  &.status-restored {
+    color: var(--ifm-color-success-darkest);
+    border-bottom: 2px solid
+      var(--api-comparison-success, var(--ifm-color-success));
+  }
+
+  &.status-noChange {
+    color: var(
+      --api-comparison-muted-foreground,
+      var(--ifm-color-content-secondary)
+    );
+    border-bottom: 2px solid
+      var(--api-comparison-accent, var(--ifm-hover-overlay));
+  }
+}

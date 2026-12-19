@@ -1,0 +1,13 @@
+.wrapper {
+  --ifm-heading-margin-bottom: 0.25rem;
+  --ifm-paragraph-margin-bottom: 0.25rem;
+
+  li:has(> p) {
+    margin-top: calc(var(--ifm-paragraph-margin-bottom) * 2);
+  }
+
+  /* Paragraphs followed by a list */
+  p:has(+ ul, + ol) {
+    margin-bottom: calc(var(--ifm-paragraph-margin-bottom) / 4);
+  }
+}

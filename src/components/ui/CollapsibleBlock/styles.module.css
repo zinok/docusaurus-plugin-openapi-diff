@@ -1,0 +1,106 @@
+.container {
+  /* Remove default styles */
+  border: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  background: none;
+
+  .summary {
+    padding: 0;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    &::before {
+      content: none;
+    }
+
+    &:hover {
+      .summaryTitle {
+        color: var(--api-comparison-link, var(--ifm-link-color));
+      }
+    }
+
+    .chevron {
+      flex: none;
+      width: 1rem;
+      height: 1rem;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .summaryTitle {
+      font-weight: bold;
+
+      &.summaryTitle-uppercase {
+        text-transform: uppercase;
+        font-size: 0.75rem;
+      }
+
+      &.summaryTitle-monospace {
+        font-family: var(--ifm-font-family-monospace);
+        font-size: 0.875rem;
+      }
+    }
+
+    .summarySeparator {
+      flex: 1;
+      height: 1px;
+      margin: 0 0.5rem;
+
+      &.summarySeparator-visible {
+        border-top: 1px dotted
+          var(--api-comparison-border, var(--ifm-color-emphasis-300));
+      }
+    }
+
+    /* As the app's badges: its status tones, white text */
+    .summaryBadge {
+      border-radius: var(--api-comparison-radius-md, var(--ifm-global-radius));
+      padding: 0.125rem 0.375rem;
+
+      font-size: 0.6875rem;
+      font-weight: 500;
+      line-height: 1rem;
+
+      &::first-letter {
+        text-transform: uppercase;
+      }
+
+      color: var(--ifm-color-white);
+      background: var(--ifm-color-gray-700);
+
+      &.summaryBadge-added {
+        background: var(--api-comparison-success, var(--ifm-color-success));
+      }
+
+      &.summaryBadge-modified {
+        background: var(--api-comparison-warning, var(--ifm-color-warning));
+      }
+
+      &.summaryBadge-removed {
+        background: var(--api-comparison-danger, var(--ifm-color-danger));
+      }
+    }
+  }
+
+  &[open] > .summary .chevron {
+    transform: rotate(90deg);
+  }
+
+  /* Collapsible content is 2 levels deep */
+  & > div > div {
+    /* Remove default styles */
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    padding-top: 0.25rem;
+
+    margin-left: 0.5rem;
+    border-left: 1px solid
+      var(--api-comparison-border, var(--ifm-color-emphasis-300));
+    padding-left: 0.5rem;
+  }
+}

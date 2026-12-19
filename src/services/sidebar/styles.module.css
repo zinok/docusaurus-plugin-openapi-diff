@@ -1,0 +1,52 @@
+.section {
+  margin-bottom: 0.5rem;
+
+  & > :global(.menu__list-item-collapsible) {
+    & > :global(.menu__link) {
+      padding-left: 0.5rem;
+      border-left: 0.25rem solid var(--section-color);
+
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+
+      color: var(--api-comparison-foreground, var(--ifm-color-content));
+    }
+  }
+}
+
+.sectionAdded {
+  --section-color: var(--api-comparison-success, var(--ifm-color-success));
+}
+
+.sectionModified {
+  --section-color: var(--api-comparison-warning, var(--ifm-color-warning));
+}
+
+.sectionRemoved {
+  --section-color: var(--api-comparison-danger, var(--ifm-color-danger));
+}
+
+.sectionEmpty {
+  opacity: 0.5;
+
+  :global(.menu__list-item-collapsible) {
+    &:hover {
+      background-color: transparent;
+    }
+  }
+
+  :global(.menu__link) {
+    cursor: not-allowed;
+
+    /* No caret: there is nothing to expand */
+    &::after {
+      content: none;
+    }
+  }
+
+  /* Docusaurus's Collapsible sets an inline `display: block` once expanded */
+  & > ul {
+    /* stylelint-disable-next-line declaration-no-important */
+    display: none !important;
+  }
+}
