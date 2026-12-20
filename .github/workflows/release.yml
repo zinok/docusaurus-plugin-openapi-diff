@@ -62,7 +62,7 @@ jobs:
           name: verified-package
           path: packed
       - name: Publish the verified tarball using npm trusted publishing
-        run: npm publish packed/*.tgz --access public
+        run: npm publish ./packed/*.tgz --access public
 
   github-release:
     needs: publish
