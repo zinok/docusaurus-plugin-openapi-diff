@@ -21,6 +21,13 @@ await writeFile(
     {
       name: manifest.name,
       version: manifest.version,
+      description: manifest.description,
+      keywords: manifest.keywords,
+      author: manifest.author,
+      license: manifest.license,
+      repository: manifest.repository,
+      bugs: manifest.bugs,
+      homepage: manifest.homepage,
       main: './index.js',
       types: './client/index.d.ts',
       exports: {
@@ -39,7 +46,15 @@ await writeFile(
   ) + '\n',
 );
 
-await copyFile(new URL('README.md', root), new URL('README.md', dist));
+const readme = await readFile(new URL('README.md', root), 'utf8');
+await writeFile(
+  new URL('README.md', dist),
+  readme.replaceAll(
+    '(images/demo-comparison.png)',
+    '(https://raw.githubusercontent.com/zinok/docusaurus-plugin-openapi-diff/main/images/demo-comparison.png)',
+  ),
+);
+await copyFile(new URL('LICENSE', root), new URL('LICENSE', dist));
 const files = await readdir(source, { recursive: true });
 for (const file of files) {
   if (file.endsWith('.css')) {

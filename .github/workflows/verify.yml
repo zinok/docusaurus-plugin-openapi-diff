@@ -1,0 +1,51 @@
+name: Verify package
+
+on:
+  workflow_call:
+    inputs:
+      upload-pages:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run lint:css
+      - run: npm run format:check
+      - name: Pack the plugin
+        run: |
+          npm run build
+          mkdir packed
+          npm pack ./dist --pack-destination packed --json > "$RUNNER_TEMP/pack.json"
+          node scripts/verify-package.mjs "$RUNNER_TEMP/pack.json"
+      - name: Install and test the packed plugin in the classic fixture
+        run: bash fixtures/classic-subpath/verify.sh packed/*.tgz
+      - name: Build the demo with the verified tarball
+        run: |
+          npm ci --prefix demo
+          npm install --prefix demo --no-save "$PWD"/packed/*.tgz
+          npm run build --prefix demo
+      - uses: actions/upload-pages-artifact@v4
+        if: inputs.upload-pages
+        with:
+          path: demo/build
+      - uses: actions/upload-artifact@v6
+        with:
+          name: verified-package
+          path: packed/*.tgz
+          if-no-files-found: error
