@@ -34,8 +34,10 @@ jobs:
           mkdir packed
           npm pack ./dist --pack-destination packed --json > "$RUNNER_TEMP/pack.json"
           node scripts/verify-package.mjs "$RUNNER_TEMP/pack.json"
-      - name: Install and test the packed plugin in the classic fixture
+      - name: Test Docusaurus 3.9.2 with React 18
         run: bash fixtures/classic-subpath/verify.sh packed/*.tgz
+      - name: Test Docusaurus 3.10.2 with React 19
+        run: bash fixtures/classic-subpath/verify.sh packed/*.tgz react19
       - name: Build the demo with the verified tarball
         run: |
           npm ci --prefix demo

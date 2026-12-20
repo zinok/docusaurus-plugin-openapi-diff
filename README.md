@@ -2,18 +2,20 @@
 
 [![CI](https://github.com/zinok/docusaurus-plugin-openapi-diff/actions/workflows/ci.yml/badge.svg)](https://github.com/zinok/docusaurus-plugin-openapi-diff/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/docusaurus-plugin-openapi-diff)](https://www.npmjs.com/package/docusaurus-plugin-openapi-diff)
-[![Docusaurus 3.9.2](https://img.shields.io/badge/Docusaurus-3.9.2-2e8555)](https://docusaurus.io/)
+[![Docusaurus 3](https://img.shields.io/badge/Docusaurus-3-2e8555)](https://docusaurus.io/)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/zinok/docusaurus-plugin-openapi-diff/blob/main/LICENSE)
 
 Add a page to your Docusaurus site where readers can select two API versions, inspect added, removed, and modified operations, and follow links to version-specific reference docs.
 
-The plugin targets Docusaurus 3.9.2 with the classic theme, React 18, and Node.js 24 or later. It is [MIT licensed](https://github.com/zinok/docusaurus-plugin-openapi-diff/blob/main/LICENSE).
+Use Docusaurus 3.9.2 or later in the 3.x series with the classic theme, React 18 or 19, and Node.js 24 or later. It is [MIT licensed](https://github.com/zinok/docusaurus-plugin-openapi-diff/blob/main/LICENSE).
 
 [Demo source](https://github.com/zinok/docusaurus-plugin-openapi-diff/tree/main/demo) · [Live demo](https://zinok.github.io/docusaurus-plugin-openapi-diff/)
 
 ![OpenAPI comparison showing version selectors and endpoint changes](images/demo-comparison.png)
 
 ## Installation
+
+The compatibility tests pair Docusaurus 3.9.2 with React 18 and Docusaurus 3.10.2 with React 19. Keep your Docusaurus packages on the same version.
 
 Run this command from the root of your Docusaurus site.
 
@@ -33,7 +35,7 @@ npm run pack:dist
 Install the resulting tarball in a Docusaurus site using the classic preset. The tarball contains compiled JavaScript, CSS modules, and TypeScript declarations.
 
 ```bash
-npm install /path/to/docusaurus-plugin-openapi-diff-0.1.1.tgz
+npm install /path/to/docusaurus-plugin-openapi-diff-0.2.0.tgz
 ```
 
 ## Configuration

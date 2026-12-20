@@ -16,6 +16,15 @@ else
 fi
 
 cd "$sandbox"
+if [[ "${2:-}" == react19 ]]; then
+  npm pkg set \
+    "dependencies.@docusaurus/core=3.10.2" \
+    "dependencies.@docusaurus/preset-classic=3.10.2" \
+    "dependencies.@docusaurus/theme-classic=3.10.2" \
+    "dependencies.@docusaurus/theme-common=3.10.2" \
+    "dependencies.react=^19.0.0" "dependencies.react-dom=^19.0.0"
+  npm pkg delete overrides.webpack
+fi
 npm install --no-audit --no-fund ./*.tgz
 node -e 'if (typeof require("docusaurus-plugin-openapi-diff/comparison").compareVersions !== "function") process.exit(1)'
 npm run build
