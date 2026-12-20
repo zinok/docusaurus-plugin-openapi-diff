@@ -193,3 +193,11 @@ The diff focuses on operations under `paths`. Top-level metadata and unused comp
 - [Changelog](https://github.com/zinok/docusaurus-plugin-openapi-diff/blob/main/CHANGELOG.md)
 - [Release process](https://github.com/zinok/docusaurus-plugin-openapi-diff/blob/main/RELEASE.md)
 - [Classic-theme subpath fixture](https://github.com/zinok/docusaurus-plugin-openapi-diff/tree/main/fixtures/classic-subpath)
+
+## Author
+
+Andrii Zinchenko ([GitHub](https://github.com/zinok))
+
+## License
+
+Copyright © 2026 Andrii Zinchenko. Released under the [MIT License](LICENSE).

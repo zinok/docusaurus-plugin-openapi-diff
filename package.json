@@ -10,7 +10,11 @@
     "swagger",
     "api-diff"
   ],
-  "author": "Andrii Zinchenko",
+  "author": {
+    "name": "Andrii Zinchenko",
+    "email": "az@zinok.org",
+    "url": "https://github.com/zinok"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",

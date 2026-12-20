@@ -1,3 +1,9 @@
+/**
+ * Docusaurus OpenAPI Diff
+ *
+ * Copyright (c) 2026 Andrii Zinchenko <az@zinok.org>
+ * SPDX-License-Identifier: MIT
+ */
 import path from 'node:path';
 import type { LoadContext, Plugin } from '@docusaurus/types';
 import type { ComparisonManifest, OpenApiDiffOptions } from './options';
