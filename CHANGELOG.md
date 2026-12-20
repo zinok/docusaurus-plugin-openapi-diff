@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.1] - 2026-12-20
+
+- Add an npm version badge and separate npm installation instructions from local builds in the README.
+
 ## 0.1.0
 
 - Add a Docusaurus comparison route with version selectors, shareable URLs, and links to version-specific endpoint documentation.

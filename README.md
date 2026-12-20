@@ -1,6 +1,7 @@
 # Docusaurus OpenAPI Diff
 
 [![CI](https://github.com/zinok/docusaurus-plugin-openapi-diff/actions/workflows/ci.yml/badge.svg)](https://github.com/zinok/docusaurus-plugin-openapi-diff/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/docusaurus-plugin-openapi-diff)](https://www.npmjs.com/package/docusaurus-plugin-openapi-diff)
 [![Docusaurus 3.9.2](https://img.shields.io/badge/Docusaurus-3.9.2-2e8555)](https://docusaurus.io/)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/zinok/docusaurus-plugin-openapi-diff/blob/main/LICENSE)
 
@@ -14,13 +15,15 @@ The plugin targets Docusaurus 3.9.2 with the classic theme, React 18, and Node.j
 
 ## Installation
 
-After the first npm release, install it in your Docusaurus site.
+Run this command from the root of your Docusaurus site.
 
 ```bash
 npm install docusaurus-plugin-openapi-diff
 ```
 
-Before release, build and pack the plugin from a checkout of this repository.
+### Install from source
+
+To test local changes, build and pack the plugin from the root of this repository.
 
 ```bash
 npm ci
@@ -30,7 +33,7 @@ npm run pack:dist
 Install the resulting tarball in a Docusaurus site using the classic preset. The tarball contains compiled JavaScript, CSS modules, and TypeScript declarations.
 
 ```bash
-npm install /path/to/docusaurus-plugin-openapi-diff-0.1.0.tgz
+npm install /path/to/docusaurus-plugin-openapi-diff-0.1.1.tgz
 ```
 
 ## Configuration
