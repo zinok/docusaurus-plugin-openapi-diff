@@ -8,7 +8,7 @@ Add a page to your Docusaurus site where readers can select two API versions, in
 
 The plugin targets Docusaurus 3.9.2 with the classic theme, React 18, and Node.js 24 or later. It is [MIT licensed](https://github.com/zinok/docusaurus-plugin-openapi-diff/blob/main/LICENSE).
 
-[Demo source](https://github.com/zinok/docusaurus-plugin-openapi-diff/tree/main/demo) · [GitHub Pages demo (deployment pending)](https://zinok.github.io/docusaurus-plugin-openapi-diff/)
+[Demo source](https://github.com/zinok/docusaurus-plugin-openapi-diff/tree/main/demo) · [Live demo](https://zinok.github.io/docusaurus-plugin-openapi-diff/)
 
 ![OpenAPI comparison showing version selectors and endpoint changes](images/demo-comparison.png)
 
@@ -65,7 +65,7 @@ plugins: [
 
 Place the two specs in `static/oas/v1.yaml` and `static/oas/v2.yaml`. Open the comparison page at `/api-comparison?from=1&to=2` under your site's Docusaurus `baseUrl`.
 
-Create `src/comparison.tsx` and default-export the client configuration.
+Create `src/comparison.tsx` and default-export the client configuration. The example assumes each version has reference pages at `<docsBasePath>/<operationId>`.
 
 ```tsx
 import type { OpenApiDiffClientConfig } from 'docusaurus-plugin-openapi-diff';
@@ -78,6 +78,8 @@ const config: OpenApiDiffClientConfig = {
 
 export default config;
 ```
+
+If you only have OpenAPI specs, replace the entire `docsUrl` function above with `docsUrl: () => null` to hide endpoint links. Each version still requires a nonempty `docsBasePath`. You can use `'/'` for both versions.
 
 ## Configuration reference
 
